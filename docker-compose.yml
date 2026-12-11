@@ -7,7 +7,7 @@ chatterbox-studio:
       - "10201:10201" # Wyoming TTS protocol (Home Assistant)
       - "10202:10202" # Chatterbox Turbo Voice Studio Web UI
     volumes:
-      - /mnt/media/chatterbox:/data
+      - ./data:/data
     environment:
       - TZ=America/New_York
       - WYOMING_URI=tcp://0.0.0.0:10201
