@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+data/
+samples/
+voices/
+*.pt
+*.safetensors
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+BAK/
+*.swp

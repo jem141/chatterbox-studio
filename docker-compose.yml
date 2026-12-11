@@ -1,0 +1,33 @@
+chatterbox-turbo:
+    #image: chatterbox-turbo:local
+    image: ghcr.io/jem141/chatterbox-studio:latest
+    build: .
+    container_name: chatterbox-studio
+    restart: unless-stopped
+    ports:
+      - "10201:10201" # Wyoming TTS protocol (Home Assistant)
+      - "10202:10202" # Chatterbox Turbo Voice Studio Web UI
+    volumes:
+      - /mnt/media/chatterbox:/data
+    environment:
+      - TZ=America/New_York
+      - WYOMING_URI=tcp://0.0.0.0:10201
+      - WEB_HOST=0.0.0.0
+      - WEB_PORT=10202
+      - DATA_DIR=/data
+      # Optional: required on first run only if the Hugging Face model repo is gated
+      # - HF_TOKEN=hf_xxxxxxxxxxxxxxxxxxxxxxxxx
+      # Optional default generation parameters (overridden per-voice via Studio or <voice>.json)
+      - TEMPERATURE=0.8
+      - REPETITION_PENALTY=1.2
+      - TOP_P=0.95
+      - TOP_K=1000
+      - SPEED=1.0
+      - VOLUME=1.0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
