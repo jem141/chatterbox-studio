@@ -1,5 +1,4 @@
-chatterbox-turbo:
-    #image: chatterbox-turbo:local
+chatterbox-studio:
     image: ghcr.io/jem141/chatterbox-studio:latest
     build: .
     container_name: chatterbox-studio
